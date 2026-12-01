@@ -6,7 +6,8 @@ export interface VerisoulConfig {
    */
   projectId: string;
   /**
-   * The environment to configure the SDK with (e.g., dev, staging, prod).
+   * The environment to configure the SDK with: `VerisoulEnvironment.production`
+   * or `VerisoulEnvironment.sandbox`.
    */
   environment: VerisoulEnvironment;
   /**
