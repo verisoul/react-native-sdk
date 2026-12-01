@@ -108,6 +108,8 @@ useEffect(() => {
 }, []);
 ```
 
+> **Warning:** The production value is `VerisoulEnvironment.production`. `VerisoulEnvironment.prod` is undefined in this SDK, and an undefined environment runs against Verisoul's dev environment. In that state uploads return HTTP 401 and `getSessionID()` times out.
+
 When called, the Verisoul SDK will initialize its components, begin collecting device telemetry data, and prepare a session ID for fraud assessment.
 
 ### Custom hostname
@@ -172,7 +174,7 @@ The SDK throws `VerisoulException` with the following error codes:
 
 | Error Code | Description | Recommended Action |
 | ---------- | ----------- | ------------------ |
-| INVALID_ENVIRONMENT | The environment parameter passed to `Verisoul.configure()` is invalid. Valid values are "dev", "sandbox", or "prod". | Ensure `Verisoul.configure()` parameter is exactly:<br>• "dev", "sandbox", or "prod"<br>• Case-sensitive<br>• Free of whitespace |
+| INVALID_ENVIRONMENT | The environment parameter passed to `Verisoul.configure()` is invalid. Valid values are `VerisoulEnvironment.production` and `VerisoulEnvironment.sandbox`. | Pass `VerisoulEnvironment.production` or `VerisoulEnvironment.sandbox` from the SDK's enum. |
 | SESSION_UNAVAILABLE | A valid session ID could not be obtained. This typically occurs when Verisoul's servers are unreachable due to network blocking or a very slow connection. | • Implement exponential backoff.<br>• Prompt user to check network or disable network blocker.<br>• Log to identify blocking issues. |
 | WEBVIEW_UNAVAILABLE | WebView is not available on the device. This can occur when WebView is disabled, missing, uninstalled, or corrupted on the device. | Prompt user to:<br>• Enable WebView in settings<br>• Update Android System WebView<br>• Switch devices |
 | WEBVIEW_RENDERER_CRASHED | The WebView renderer process crashed, typically due to low memory or resource pressure. | • Retry the request (SDK will attempt recovery).<br>• Encourage users to update Android System WebView.<br>• Switch devices |
